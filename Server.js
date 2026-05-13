@@ -14,9 +14,9 @@ const pool = new sql.ConnectionPool(dbConfig);
 const poolConnect = pool.connect();
 
 poolConnect.then(() => {
-    console.log('Успішно підключено до бази даних RestaurantDB!');
+    console.log('Г“Г±ГЇВіГёГ­Г® ГЇВіГ¤ГЄГ«ГѕГ·ГҐГ­Г® Г¤Г® ГЎГ Г§ГЁ Г¤Г Г­ГЁГµ RestaurantDB!');
 }).catch(err => {
-    console.error('Помилка підключення:', err.message);
+    console.error('ГЏГ®Г¬ГЁГ«ГЄГ  ГЇВіГ¤ГЄГ«ГѕГ·ГҐГ­Г­Гї:', err.message);
 });
 
 
@@ -28,7 +28,7 @@ app.get('/dishes', async (req, res) => {
         let result = await pool.request().query('SELECT * FROM Dishes');
         res.json(result.recordset);
     } catch (err) {
-        res.status(500).send("Помилка БД: " + err.message);
+        res.status(500).send("ГЏГ®Г¬ГЁГ«ГЄГ  ГЃГ„: " + err.message);
     }
 });
 
@@ -39,9 +39,9 @@ app.post('/dishes', async (req, res) => {
         await poolConnect;
       
         await pool.request().query(`INSERT INTO Dishes (DishName, Price, MenuID, ChefID) VALUES (N'${name}', ${price}, ${menu_id}, ${chef_id})`);
-        res.json({ message: 'Страву успішно додано!' });
+        res.json({ message: 'Г‘ГІГ°Г ГўГі ГіГ±ГЇВіГёГ­Г® Г¤Г®Г¤Г Г­Г®!' });
     } catch (err) {
-        res.status(500).send("Помилка БД: " + err.message);
+        res.status(500).send("ГЏГ®Г¬ГЁГ«ГЄГ  ГЃГ„: " + err.message);
     }
 });
 
@@ -52,9 +52,9 @@ app.put('/dishes/:id', async (req, res) => {
     try {
         await poolConnect;
         await pool.request().query(`UPDATE Dishes SET Price = ${price} WHERE DishID = ${id}`);
-        res.json({ message: 'Ціну страви оновлено!' });
+        res.json({ message: 'Г–ВіГ­Гі Г±ГІГ°Г ГўГЁ Г®Г­Г®ГўГ«ГҐГ­Г®!' });
     } catch (err) {
-        res.status(500).send("Помилка БД: " + err.message);
+        res.status(500).send("ГЏГ®Г¬ГЁГ«ГЄГ  ГЃГ„: " + err.message);
     }
 });
 
@@ -66,13 +66,13 @@ app.delete('/dishes/:id', async (req, res) => {
 
         await pool.request().query(`DELETE FROM OrderDishes WHERE DishID = ${id}`);
         await pool.request().query(`DELETE FROM Dishes WHERE DishID = ${id}`);
-        res.json({ message: 'Страву успішно видалено!' });
+        res.json({ message: 'Г‘ГІГ°Г ГўГі ГіГ±ГЇВіГёГ­Г® ГўГЁГ¤Г Г«ГҐГ­Г®!' });
     } catch (err) {
-        res.status(500).send("Помилка БД: " + err.message);
+        res.status(500).send("ГЏГ®Г¬ГЁГ«ГЄГ  ГЃГ„: " + err.message);
     }
 });
 
 app.listen(3000, () => {
-    console.log('Сервер ресторану запущено на порту 3000');
-    console.log('Чекаємо на запити...');
+    console.log('Г‘ГҐГ°ГўГҐГ° Г°ГҐГ±ГІГ®Г°Г Г­Гі Г§Г ГЇГіГ№ГҐГ­Г® Г­Г  ГЇГ®Г°ГІГі 3000');
+    console.log('dsgfklsdf');
 });
